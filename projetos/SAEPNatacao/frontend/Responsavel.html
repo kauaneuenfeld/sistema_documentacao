@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- SAEPNATACAO — TELA DE RESPONSÁVEIS: cadastro, pesquisa, listagem, edição e exclusão. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsavel</title>
+</head>
+<body>
+    <h1>Gerenciamento de Responsavel</h1>
+    <!-- Navegação: voltar mantém a sessão; sair remove os dados locais. -->
+    <button onclick="voltar()">Voltar</button>
+    <button onclick="logout()">Sair</button>
+    <hr>
+
+    <!-- Formulário. Os IDs são usados por Responsavel.js em lerCampos(). -->
+    <label>Nome</label><br>
+    <input type="text" id="nome"><br><br>
+    <label>CPF</label><br>
+    <input type="text" id="cpf"><br><br>
+    <label>E-mail</label><br>
+    <input type="email" id="email"><br><br>
+    <label>Telefone</label><br>
+    <input type="text" id="telefone"><br><br>
+    <button onclick="cadastrar()">Cadastrar</button>
+    <hr>
+
+    <!-- Campo de busca usado por pesquisar() para chamar /responsavel/busca/:termo. -->
+    <input type="text" id="busca" placeholder="Digite o nome">
+    <button onclick="pesquisar()">Pesquisar</button>
+
+    <!-- O JavaScript preenche o tbody com os registros recebidos da API. -->
+    <table border="1">
+        <thead>
+            <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+    </table>
+
+    <!-- Ordem importante: API, sessão e, por último, lógica específica desta tela. -->
+    <script src="api.js"></script>
+    <script src="sessao.js"></script>
+    <script src="Responsavel.js"></script>
+</body>
+</html>

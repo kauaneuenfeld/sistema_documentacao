@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- SAEPNATACAO — MENU PRINCIPAL. Requer sessão ativa e mostra as opções do sistema. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal</title>
+</head>
+<body>
+    <!-- O nome é preenchido com usuario.nome, carregado por sessao.js. -->
+    <h2 id="usuario"></h2>
+
+    <!-- Cada botão abre uma das telas de cadastro/consulta. -->
+    <button onclick="abrir('Responsavel.html')">Responsavel</button>
+    <button onclick="abrir('filhos.html')">Filhos</button>
+    <button onclick="abrir('agendamentos.html')">Agendamentos</button>
+    <button onclick="logout()">Sair</button>
+
+    <!-- sessao.js define usuario e logout(); o script abaixo define abrir(). -->
+    <script src="sessao.js"></script>
+    <script>
+        // Mostra o nome do usuário autenticado no título do menu.
+        document.getElementById('usuario').innerHTML = 'Bem-vindo(a), ' + usuario.nome;
+
+        // Recebe o nome do arquivo da tela e navega para ele.
+        function abrir(pagina){
+            window.location.href = pagina;
+        }
+    </script>
+</body>
+</html>

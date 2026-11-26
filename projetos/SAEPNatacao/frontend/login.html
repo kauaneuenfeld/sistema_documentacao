@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- SAEPNATACAO — TELA DE LOGIN. Os IDs precisam coincidir com os usados em login.js. -->
+<html lang="en">
+<head>
+    <!-- Define a codificação e adapta a largura para dispositivos móveis. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <!-- Campos de credencial lidos pela função entrar() em login.js. -->
+    <input type="text" id="login" placeholder="Login"><br> <br>
+    <input type="password" id="senha" placeholder="Senha"><br> <br>
+    <button onclick="entrar()">Entrar</button>
+    <p id="mensagem"></p> <!-- Exibe validações e mensagens recebidas da API. -->
+
+    <!-- api.js deve vir antes de login.js porque fornece enviarJson(). -->
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
